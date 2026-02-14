@@ -1,0 +1,187 @@
+/* CSS Design System for Mesón Fridas */
+
+:root {
+    /* Color Palette */
+    --clr-bg: #FDFCF0;
+    /* Warm Cream */
+    --clr-primary: #D4AF37;
+    /* Soft Gold */
+    --clr-secondary: #8B4513;
+    /* Saddle Brown (for highlights) */
+    --clr-text-dark: #2D2926;
+    /* Charcoal for readability */
+    --clr-text-light: #FDFCF0;
+    /* Light text for dark backgrounds */
+    --clr-accent: #E2725B;
+    /* Terracotta/Coral for CTA/Buttons */
+    --clr-white: #FFFFFF;
+
+    /* Typography */
+    --ff-heading: 'Playfair Display', serif;
+    --ff-body: 'Inter', sans-serif;
+
+    /* Spacing & Shadows */
+    --container-width: 1200px;
+    --section-padding: 100px 20px;
+    --border-radius: 12px;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --shadow-medium: 0 15px 45px rgba(0, 0, 0, 0.1);
+}
+
+/* Base Resets */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--clr-bg);
+    color: var(--clr-text-dark);
+    font-family: var(--ff-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Typography Utility Classes */
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--ff-heading);
+    line-height: 1.2;
+}
+
+.text-gold {
+    color: var(--clr-primary);
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Section Styling */
+section {
+    padding: var(--section-padding);
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 16px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    font-family: var(--ff-body);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+}
+
+.btn-primary {
+    background-color: var(--clr-accent);
+    color: var(--clr-white);
+    box-shadow: 0 4px 15px rgba(226, 114, 91, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    background-color: #d65d4a;
+    box-shadow: 0 8px 25px rgba(226, 114, 91, 0.4);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--clr-primary);
+    color: var(--clr-primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--clr-primary);
+    color: var(--clr-white);
+}
+
+/* Navigation Placeholder */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(253, 252, 240, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: 20px 0;
+    box-shadow: var(--shadow-soft);
+}
+
+/* Glassmorphism for Form */
+.booking-card {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Menu Hover Effects */
+.menu-item {
+    transition: transform 0.3s ease;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.menu-item:hover {
+    background: white;
+    box-shadow: var(--shadow-soft);
+    transform: translateX(5px);
+}
+
+/* Image Hover & Quality */
+.gallery div,
+.about-image {
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    cursor: pointer;
+}
+
+.gallery div:hover,
+.about-image:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-medium);
+}
+
+/* Responsive Polish */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+    }
+
+    .about div {
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+    }
+
+    .nav-links {
+        display: none !important;
+        /* Simple mobile hide for now, could add burger later */
+    }
+
+    .contact div {
+        grid-template-columns: 1fr !important;
+    }
+}
